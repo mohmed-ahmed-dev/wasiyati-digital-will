@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,60 @@ import Step4Charities from "@/components/wizard/Step4Charities";
 import Step5Messages from "@/components/wizard/Step5Messages";
 import Step6Preview from "@/components/wizard/Step6Preview";
 import { WasiyyaData, initialWasiyyaData } from "@/types/wasiyya";
-import { FiArrowLeft, FiArrowRight, FiCheck } from "react-icons/fi";
+import { useAuth } from "@/contexts/AuthContext";
+import { FiArrowLeft, FiArrowRight, FiCheck, FiShield } from "react-icons/fi";
 import { toast } from "sonner";
 
 const WizardPage = () => {
   const navigate = useNavigate();
+  const { isAuthenticated, checkAuth, user } = useAuth();
   const [currentStep, setCurrentStep] = useState(1);
   const [wasiyyaData, setWasiyyaData] = useState<WasiyyaData>(initialWasiyyaData);
+  const [isVerifying, setIsVerifying] = useState(true);
+
+  // Security Check: Verify authentication on component mount
+  useEffect(() => {
+    const verifyAuth = async () => {
+      setIsVerifying(true);
+      
+      // Double-check authentication
+      const isAuth = checkAuth();
+      
+      if (!isAuth || !isAuthenticated) {
+        toast.error("يجب عليك تسجيل الدخول أولاً للوصول إلى صفحة إنشاء الوصية", {
+          duration: 4000,
+        });
+        
+        // Save current path for redirect after login
+        localStorage.setItem("redirect_after_login", "/wizard");
+        
+        // Redirect to login page
+        navigate("/auth", { replace: true });
+        return;
+      }
+      
+      setIsVerifying(false);
+    };
+
+    verifyAuth();
+  }, [isAuthenticated, checkAuth, navigate]);
+
+  // Periodic authentication check every 30 seconds
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const authCheckInterval = setInterval(() => {
+      const isAuth = checkAuth();
+      
+      if (!isAuth) {
+        toast.error("انتهت جلسة العمل. الرجاء تسجيل الدخول مرة أخرى");
+        localStorage.setItem("redirect_after_login", "/wizard");
+        navigate("/auth", { replace: true });
+      }
+    }, 30000); // Check every 30 seconds
+
+    return () => clearInterval(authCheckInterval);
+  }, [isAuthenticated, checkAuth, navigate]);
 
   const steps = [
     { number: 1, title: "البيانات" },
@@ -70,9 +117,18 @@ const WizardPage = () => {
   };
 
   const handleFinish = () => {
+    // Final authentication check before saving
+    if (!checkAuth()) {
+      toast.error("انتهت جلسة العمل. الرجاء تسجيل الدخول مرة أخرى");
+      localStorage.setItem("redirect_after_login", "/wizard");
+      navigate("/auth", { replace: true });
+      return;
+    }
+
     // حفظ الوصية في localStorage مؤقتاً
     const savedWasiyya = {
       ...wasiyyaData,
+      userId: user?.email,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -81,7 +137,11 @@ const WizardPage = () => {
     existingWasiyyas.push(savedWasiyya);
     localStorage.setItem("wasiyyas", JSON.stringify(existingWasiyyas));
     
-    toast.success("تم حفظ وصيتك بنجاح!");
+    toast.success("تم حفظ وصيتك بنجاح!", {
+      description: "يمكنك الآن الوصول إليها من لوحة التحكم",
+      duration: 4000,
+    });
+    
     navigate("/dashboard");
   };
 
@@ -129,10 +189,52 @@ const WizardPage = () => {
     }
   };
 
+  // Show loading screen while verifying authentication
+  if (isVerifying) {
+    return (
+      <Layout showFooter={false}>
+        <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-muted/30">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="text-center"
+          >
+            <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <FiShield className="text-primary text-3xl animate-pulse" />
+            </div>
+            <h2 className="text-xl font-bold text-foreground mb-2">
+              جاري التحقق من الصلاحيات
+            </h2>
+            <p className="text-muted-foreground">الرجاء الانتظار...</p>
+          </motion.div>
+        </div>
+      </Layout>
+    );
+  }
+
+  // Only render the wizard if authenticated
+  if (!isAuthenticated) {
+    return null; // This should never show due to ProtectedRoute, but added as extra safety
+  }
+
   return (
     <Layout showFooter={false}>
       <div className="min-h-[calc(100vh-80px)] bg-muted/30">
         <div className="container mx-auto px-4 py-8">
+          {/* User Info Banner */}
+          {user && (
+            <div className="max-w-4xl mx-auto mb-4">
+              <div className="bg-primary/10 border border-primary/20 rounded-lg px-4 py-2 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <FiShield className="text-primary" />
+                  <span className="text-sm text-foreground">
+                    مسجل الدخول: <span className="font-medium">{user.email}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* شريط التقدم */}
           <div className="max-w-4xl mx-auto mb-8">
             <StepProgress steps={steps} currentStep={currentStep} />

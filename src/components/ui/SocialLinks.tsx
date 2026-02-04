@@ -6,38 +6,39 @@ interface SocialLinksProps {
 }
 
 const SocialLinks = ({ size = "md", showLabels = false }: SocialLinksProps) => {
-  const socialLinks = [
-    { 
-      icon: FaFacebookF, 
-      href: "https://facebook.com", 
-      label: "فيسبوك", 
-      className: "social-icon social-facebook" 
-    },
-    { 
-      icon: FaWhatsapp, 
-      href: "https://wa.me/", 
-      label: "واتساب", 
-      className: "social-icon social-whatsapp" 
-    },
-    { 
-      icon: FaTwitter, 
-      href: "https://twitter.com", 
-      label: "تويتر", 
-      className: "social-icon social-twitter" 
-    },
-    { 
-      icon: FaInstagram, 
-      href: "https://instagram.com", 
-      label: "إنستجرام", 
-      className: "social-icon social-instagram" 
-    },
-    { 
-      icon: FaLinkedinIn, 
-      href: "https://linkedin.com", 
-      label: "لينكد إن", 
-      className: "social-icon social-linkedin" 
-    },
-  ];
+ const socialLinks = [
+  { 
+    icon: FaFacebookF, 
+    href: "https://www.facebook.com/mhmdahmd.bdraldyn.2025", 
+    label: "فيسبوك", 
+    className: "social-icon social-facebook" 
+  },
+  { 
+    icon: FaWhatsapp, 
+    href: "https://wa.me/249915854612", 
+    label: "واتساب", 
+    className: "social-icon social-whatsapp" 
+  },
+  { 
+    icon: FaTwitter, 
+    href: "https://x.com/M5ham3d_ahmed", 
+    label: "تويتر", 
+    className: "social-icon social-twitter" 
+  },
+  { 
+    icon: FaInstagram, 
+    href: "https://www.instagram.com/mo_ahmed_bdraldeen/", 
+    label: "إنستجرام", 
+    className: "social-icon social-instagram" 
+  },
+  { 
+    icon: FaLinkedinIn, 
+    href: "https://www.linkedin.com/in/mohamed-ahmed-09422121a/", 
+    label: "لينكد إن", 
+    className: "social-icon social-linkedin" 
+  },
+];
+
 
   const sizeClasses = {
     sm: "w-10 h-10",

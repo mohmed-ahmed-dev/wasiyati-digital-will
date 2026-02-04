@@ -2,7 +2,14 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { FiShield, FiFileText, FiUsers, FiHeart, FiLock, FiArrowLeft } from "react-icons/fi";
+import {
+  FiShield,
+  FiFileText,
+  FiUsers,
+  FiHeart,
+  FiLock,
+  FiArrowLeft,
+} from "react-icons/fi";
 
 const AboutPage = () => {
   const features = [
@@ -36,86 +43,79 @@ const AboutPage = () => {
   return (
     <Layout>
       <div className="min-h-[calc(100vh-200px)]">
-        {/* رأس الصفحة */}
-        <section className="bg-primary/5 py-16 md:py-24">
-          <div className="container mx-auto px-4">
+
+        {/* HERO */}
+        <section className="relative bg-gradient-to-b from-primary/10 to-background py-8 md:py-16">
+          <div className="container mx-auto px-4 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-center max-w-3xl mx-auto"
+              className="max-w-3xl mx-auto"
             >
-              <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <div className="w-24 h-24 bg-primary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
                 <span className="text-primary-foreground text-4xl font-bold">و</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-                عن وصيتي الرقمية
+
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
+                وصيتك الرقمية… أمان بعد رحيلك
               </h1>
+
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                منصة رقمية متكاملة تُمكّنك من إنشاء وحفظ وصيتك الشرعية بطريقة سهلة وآمنة،
-                لتضمن وصول أمانيك ورسائلك لأحبائك.
+                منصة رقمية موثوقة لإنشاء وحفظ وصيتك الشرعية بسهولة وأمان،
+                لتضمن وصول حقوقك ورسائلك لمن تحب.
               </p>
             </motion.div>
           </div>
         </section>
 
-        {/* رسالتنا */}
+        {/* الرسالة */}
         <section className="py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="card-elevated p-8 md:p-12 text-center"
-              >
-                <h2 className="text-3xl font-bold text-foreground mb-6">رسالتنا</h2>
-                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                  نؤمن بأن كل مسلم يجب أن يكون لديه وصية مكتوبة تحفظ حقوقه وحقوق الآخرين.
-                  لذلك أنشأنا هذه المنصة لتسهيل عملية توثيق الوصايا بطريقة عصرية وآمنة،
-                  تتوافق مع الشريعة الإسلامية.
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="card-elevated p-8 md:p-12 max-w-4xl mx-auto text-center"
+            >
+              <h2 className="text-3xl font-bold mb-6">رسالتنا</h2>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                نهدف إلى تسهيل كتابة الوصية الشرعية بطريقة رقمية آمنة،
+                تحفظ الحقوق وتساعد على نشر ثقافة الاستعداد للآخرة.
+              </p>
+
+              <div className="p-6 bg-primary/5 rounded-2xl">
+                <p className="text-xl font-medium text-foreground">
+                  "ما حق امرئ مسلم له شيء يوصي فيه يبيت ليلتين إلا ووصيته مكتوبة عنده"
                 </p>
-                <div className="p-6 bg-primary/5 rounded-2xl">
-                  <p className="text-xl text-foreground font-medium">
-                    "ما حَقُّ امرئٍ مُسلمٍ، له شيءٌ يُوصي فيه، يَبيتُ ليلَتَيْنِ إلَّا ووَصِيَّتُهُ مَكتوبةٌ عندَه"
-                  </p>
-                  <p className="text-muted-foreground mt-2">متفق عليه</p>
-                </div>
-              </motion.div>
-            </div>
+                <p className="text-muted-foreground mt-2">متفق عليه</p>
+              </div>
+            </motion.div>
           </div>
         </section>
 
         {/* المميزات */}
         <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
-              <h2 className="text-3xl font-bold text-foreground mb-4">مميزات التطبيق</h2>
-              <p className="text-muted-foreground">
-                نوفر لك أدوات متكاملة لتوثيق وصيتك
-              </p>
-            </motion.div>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4">مميزات المنصة</h2>
+              <p className="text-muted-foreground">كل ما تحتاجه لوصيتك في مكان واحد</p>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {features.map((feature, index) => (
                 <motion.div
                   key={feature.title}
+                  whileHover={{ y: -8 }}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="card-elevated p-6"
+                  className="card-elevated p-6 hover:shadow-xl transition-all"
                 >
                   <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
                     <feature.icon className="text-primary" size={24} />
                   </div>
-                  <h3 className="text-lg font-bold text-foreground mb-2">
-                    {feature.title}
-                  </h3>
+                  <h3 className="text-lg font-bold mb-2">{feature.title}</h3>
                   <p className="text-muted-foreground text-sm">
                     {feature.description}
                   </p>
@@ -125,23 +125,25 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* دعوة للعمل */}
-        <section className="py-16">
+        {/* CTA */}
+        <section className="py-20">
           <div className="container mx-auto px-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center max-w-2xl mx-auto"
+              className="max-w-3xl mx-auto card-elevated border border-border/50 text-center p-10 md:p-14"
             >
-              <h2 className="text-3xl font-bold text-foreground mb-4">
-                ابدأ الآن
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                لا تؤجل وصيتك
               </h2>
-              <p className="text-muted-foreground mb-8">
-                لا تؤجل كتابة وصيتك. ابدأ اليوم واحفظ حقوقك وحقوق أحبائك.
+
+              <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
+                اكتب وصيتك الآن واحفظ حقوقك وحقوق من تحب بطريقة شرعية وآمنة.
               </p>
+
               <Link to="/wizard">
-                <Button size="lg" className="btn-primary text-lg px-8">
+                <Button size="lg" className="btn-primary text-lg px-10">
                   ابدأ وصيتك الآن
                   <FiArrowLeft className="mr-2" />
                 </Button>
@@ -149,6 +151,8 @@ const AboutPage = () => {
             </motion.div>
           </div>
         </section>
+
+
       </div>
     </Layout>
   );

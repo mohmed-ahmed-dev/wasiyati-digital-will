@@ -2,16 +2,43 @@ import { Link } from "react-router-dom";
 import { FaFacebookF, FaWhatsapp, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
 const Footer = () => {
-  const socialLinks = [
-    { icon: FaFacebookF, href: "https://facebook.com", label: "فيسبوك", className: "social-icon social-facebook" },
-    { icon: FaWhatsapp, href: "https://wa.me/", label: "واتساب", className: "social-icon social-whatsapp" },
-    { icon: FaTwitter, href: "https://twitter.com", label: "تويتر", className: "social-icon social-twitter" },
-    { icon: FaInstagram, href: "https://instagram.com", label: "إنستجرام", className: "social-icon social-instagram" },
-    { icon: FaLinkedinIn, href: "https://linkedin.com", label: "لينكد إن", className: "social-icon social-linkedin" },
-  ];
+ const socialLinks = [
+  { 
+    icon: FaFacebookF, 
+    href: "https://www.facebook.com/mhmdahmd.bdraldyn.2025", 
+    label: "فيسبوك", 
+    className: "social-icon social-facebook" 
+  },
+  { 
+    icon: FaWhatsapp, 
+    href: "https://wa.me/249915854612", 
+    label: "واتساب", 
+    className: "social-icon social-whatsapp" 
+  },
+  { 
+    icon: FaTwitter, 
+    href: "https://x.com/M5ham3d_ahmed", 
+    label: "تويتر", 
+    className: "social-icon social-twitter" 
+  },
+  { 
+    icon: FaInstagram, 
+    href: "https://www.instagram.com/mo_ahmed_bdraldeen/", 
+    label: "إنستجرام", 
+    className: "social-icon social-instagram" 
+  },
+  { 
+    icon: FaLinkedinIn, 
+    href: "https://www.linkedin.com/in/mohamed-ahmed-09422121a/", 
+    label: "لينكد إن", 
+    className: "social-icon social-linkedin" 
+  },
+];
+
 
   const quickLinks = [
     { href: "/", label: "الرئيسية" },
+    { href: "/guidance", label: "إرشادات ونصائح"},
     { href: "/about", label: "عن التطبيق" },
     { href: "/faq", label: "الأسئلة الشائعة" },
     { href: "/support", label: "الدعم والتواصل" },
@@ -24,8 +51,12 @@ const Footer = () => {
           {/* معلومات التطبيق */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
-                <span className="text-primary-foreground text-2xl font-bold">و</span>
+              <div className="w-24 h-24 rounded-xl flex items-center justify-center">
+                <img 
+                src="../../public/my-will3.png" 
+                alt="وصيتي الرقمية" 
+                className="w-full h-full object-cover"
+              />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-foreground">وصيتي الرقمية</h3>
