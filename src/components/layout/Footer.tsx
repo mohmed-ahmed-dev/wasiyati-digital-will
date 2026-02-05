@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaWhatsapp, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import myWillImg from '../../assets/my-will3.png';
 
 const Footer = () => {
  const socialLinks = [
@@ -52,8 +53,8 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-24 h-24 rounded-xl flex items-center justify-center">
-                <img 
-                src="../../public/my-will3.png" 
+                 <img 
+                src={myWillImg} 
                 alt="وصيتي الرقمية" 
                 className="w-full h-full object-cover"
               />

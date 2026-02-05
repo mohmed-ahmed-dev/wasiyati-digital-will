@@ -5,6 +5,7 @@ import { FiMenu, FiX, FiUser, FiLogOut, FiFileText, FiBookOpen } from "react-ico
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
+import myWillImg from '../../assets/my-will2.png';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -47,8 +48,8 @@ const Header = () => {
           {/* الشعار المحسّن */}
           <Link to="/" className="flex items-center gap-3 group">
             <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center overflow-hidden shadow-sm group-hover:shadow-md transition-shadow">
-              <img 
-                src="../../public/my-will2.png" 
+             <img 
+                src={myWillImg} 
                 alt="وصيتي الرقمية" 
                 className="w-full h-full object-cover"
               />
