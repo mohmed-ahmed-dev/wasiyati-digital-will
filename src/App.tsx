@@ -34,7 +34,7 @@ const App = () => (
             <Route path="/support" element={<SupportPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/faq" element={<FAQPage />} />
-            
+
             {/* Protected Routes - Require Authentication */}
             <Route
               path="/wizard"
@@ -52,7 +52,7 @@ const App = () => (
                 </ProtectedRoute>
               }
             />
-            
+
             {/* 404 - Catch all route */}
             <Route path="*" element={<NotFound />} />
           </Routes>
